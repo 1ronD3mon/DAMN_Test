@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DAMN.ProfileOwner" 
+             Title="Profile">
+
+    <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="#FDF5E6">
+
+        <!-- Header Section -->
+        <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+            <!-- XLS1111 FIX: Gialisan ang Frame og Border -->
+            <Border HeightRequest="120" 
+                    WidthRequest="120" 
+                    Padding="0" 
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="60" />
+                </Border.StrokeShape>
+                <Image Source="jennie_profile.jpg" Aspect="AspectFill" />
+            </Border>
+
+            <Label Text="Jennie K." FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Pet Parent" TextColor="Gray" HorizontalOptions="Center" />
+
+            <!-- Button with Event Handler -->
+            <Button Text="Edit Profile" 
+                    Scale="0.8" 
+                    BackgroundColor="#D2B48C" 
+                    TextColor="Black" 
+                    Clicked="OnEditProfileClicked" />
+        </VerticalStackLayout>
+
+        <!-- Personal Information Section -->
+        <!-- XLS1111 FIX: Gialisan ang Frame og Border -->
+        <Border BackgroundColor="White" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="15" Padding="15">
+                <Label Text="PERSONAL INFORMATION" FontSize="12" TextColor="Gray" FontAttributes="Bold" />
+                <Label Text="Full Name: Jennie Kim" />
+                <Label Text="Email: jennie@petcare.com" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Notification Settings Section -->
+        <!-- XLS1111 FIX: Gialisan ang Frame og Border -->
+        <Border BackgroundColor="White" StrokeThickness="0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="10" Padding="15">
+                <Label Text="NOTIFICATION SETTINGS" FontSize="12" TextColor="Gray" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Text="Push Notifications" VerticalOptions="Center" />
+                    <Switch Grid.Column="1" IsToggled="True" OnColor="#8B7355" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

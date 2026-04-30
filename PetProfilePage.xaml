@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DAMN.PetProfilePage" 
+             BackgroundColor="#F5F5F5"
+             Title="Pet Profile">
+    <ScrollView>
+        <Grid RowDefinitions="300, *">
+            <!-- Background Image sa Pet -->
+            <Image Source="maine_coon.jpg" 
+                   Aspect="AspectFill" 
+                   Grid.Row="0"/>
+
+            <!-- Profile Details Card (XLS1111 FIX: Gialisan ang Frame og Border) -->
+            <Border Grid.Row="1" 
+                    Margin="0,-30,0,0" 
+                    BackgroundColor="White" 
+                    StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30,30,0,0" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20" Padding="20">
+                    <Label Text="Pet's Profile" FontSize="20" FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="10">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                            <Label Text="Name:" TextColor="Gray"/>
+                            <Label x:Name="LblPetName" Text="Ningning" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                            <Label Text="Weight:" TextColor="Gray"/>
+                            <Label x:Name="LblPetWeight" Text="12 lbs" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Feeding Plan Section (XLS1111 FIX: Gialisan ang Frame og Border) -->
+                    <Border BackgroundColor="#EEDFCC" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="10" Padding="15">
+                            <Label Text="Feeding Plan" FontAttributes="Bold" />
+                            <Label x:Name="LblMealType" Text="Meal Type: Dry Food" />
+                            <Label x:Name="LblPortion" Text="Portion: 1/2 Cup" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Add Button para sa Edit -->
+                    <Button Text="Edit Profile" 
+                            BackgroundColor="#8B7355" 
+                            TextColor="White" 
+                            CornerRadius="20"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

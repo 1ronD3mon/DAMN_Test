@@ -1,0 +1,48 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DAMN.LoginPage"
+             Shell.NavBarIsVisible="False">
+
+    <Grid>
+        <Image Source="cat_login_blur.jpg" Aspect="AspectFill" />
+
+        <VerticalStackLayout Spacing="15" Padding="40" VerticalOptions="Center">
+
+            <Image Source="pet_logo_black.png" HeightRequest="60" HorizontalOptions="Center" />
+
+            <Label Text="Welcome Back!" TextColor="#333333" FontSize="36" 
+                   FontAttributes="Bold" HorizontalOptions="Center" Margin="0,0,0,30" />
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Username" TextColor="#333333" FontSize="14" />
+                <Entry x:Name="TxtUsername" PlaceholderColor="Gray" TextColor="Black" BackgroundColor="Transparent" />
+                <BoxView HeightRequest="1" Color="Gray" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Password" TextColor="#333333" FontSize="14" />
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry x:Name="TxtPassword" IsPassword="True" BackgroundColor="Transparent" Grid.Column="0" />
+                    <ImageButton Source="eye_icon.png" Grid.Column="1" HeightRequest="20" WidthRequest="20" VerticalOptions="Center" />
+                </Grid>
+                <BoxView HeightRequest="1" Color="Gray" />
+            </VerticalStackLayout>
+
+            <Button Text="Log In" Clicked="OnLoginClicked"
+                    BackgroundColor="White" TextColor="#8B5E3C"
+                    HeightRequest="50" CornerRadius="25" Margin="0,20,0,0" />
+
+            <Label Text="Forgot Password?" TextColor="#333333" HorizontalOptions="Center" TextDecorations="Underline" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,10">
+                <Label Text="Don't have an account? " TextColor="#333333" />
+                <Label Text="Register" TextColor="#333333" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="GoToRegister" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
