@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DAMN.MyPetsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FFFDF8">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="My Pets" FontSize="28" FontAttributes="Bold" TextColor="#3C280D"/>
+
+        <SearchBar Placeholder="Search pets..." BackgroundColor="#F5F5F5" x:Name="SearchBarPets" TextChanged="OnSearchTextChanged"/>
+
+        <CollectionView x:Name="PetsCollection" SelectionMode="None" ItemsLayout="VerticalList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White"
+                            Stroke="#DDD"
+                            StrokeThickness="1"
+                            Padding="10"
+                            Margin="0,5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Image Source="dog_avatar.png" WidthRequest="50" HeightRequest="50"/>
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Type}"/>
+                                <Label Text="{Binding Age, StringFormat='{0} yrs old'}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="+ Add New Pet" BackgroundColor="#D2B48C" TextColor="White" CornerRadius="20" Clicked="OnAddNewPetClicked"/>
+    </VerticalStackLayout>
+</ContentPage>
