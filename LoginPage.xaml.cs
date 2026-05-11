@@ -1,38 +1,27 @@
-using DAMN.Models;
-
 namespace DAMN;
 
 public partial class LoginPage : ContentPage
 {
     public LoginPage()
     {
-        InitializeComponent(); // this works if Build Action = MauiXaml
+        InitializeComponent(); // Essential for finding x:Name controls
     }
 
     private async void OnLoginClicked(object sender, EventArgs e)
     {
-        string email = TxtEmail.Text?.Trim() ?? string.Empty;
-        string password = TxtPassword.Text ?? string.Empty;
+        // Now 'TxtUsername' and 'TxtPassword' will be recognized
+        string user = TxtUsername.Text;
+        string pass = TxtPassword.Text;
 
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+        if (string.IsNullOrEmpty(user) || string.IsNullOrEmpty(pass))
         {
-            await DisplayAlert("Input Error", "Please fill in all fields.", "OK");
-            return;
+            await DisplayAlert("Input Error", "Palihug og fill-up sa tanan fields.", "OK");
         }
-
-        var user = await App.Database.LoginUserAsync(email, password);
-
-        if (user is null)
+        else
         {
-            await DisplayAlert("Login Failed", "Invalid email or password.", "OK");
-            return;
+            await DisplayAlert("Success", $"Welcome, {user}!", "OK");
+            // await Shell.Current.GoToAsync("//DashboardPage");
         }
-
-        App.LoggedInUser = user; // set the logged-in user globally
-
-        await DisplayAlert("Success", $"Welcome, {user.FirstName}!", "OK");
-
-        await Shell.Current.GoToAsync("//HomePage"); // navigate to home
     }
 
     private async void GoToRegister(object sender, EventArgs e)

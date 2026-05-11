@@ -2,51 +2,29 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="DAMN.LandingPage"
-             Shell.NavBarIsVisible="False"
-             BackgroundColor="#3C280D">
+             Shell.NavBarIsVisible="False">
 
     <Grid>
+        <Image Source="cat_landing.jpg" Aspect="AspectFill" />
 
-        <Image Source="landing_pet.jpg"
-               Aspect="AspectFill" />
+        <VerticalStackLayout VerticalOptions="End" Padding="30, 0, 30, 50" Spacing="20">
 
-        <BoxView BackgroundColor="#33000000" />
+            <Label Text="Take Care of Your Pet" 
+                   TextColor="White" FontSize="28" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
 
-        <VerticalStackLayout Padding="28,70,28,30"
-                             Spacing="0">
+            <Label Text="Deepen your connection with your pets"
+                   TextColor="White" FontSize="16" HorizontalTextAlignment="Center"
+                   Opacity="0.8" />
 
-            <Label Text="Take Care of&#10;Your Pet"
-                   TextColor="White"
-                   FontSize="18"
-                   FontAttributes="Bold"
-                   HorizontalTextAlignment="Center"
-                   HorizontalOptions="Center" />
+            <Label Text="PetCare" 
+                   TextColor="White" FontSize="60" FontAttributes="Bold"
+                   HorizontalOptions="Center" Margin="0,20" />
 
-            <Label Text="Deepen your connection with your&#10;pets with helpful care reminders"
-                   TextColor="#F8F1E8"
-                   FontSize="10"
-                   HorizontalTextAlignment="Center"
-                   HorizontalOptions="Center"
-                   Margin="0,18,0,0" />
-
-            <Label Text="PetCare"
-                   TextColor="White"
-                   FontSize="58"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   Margin="0,70,0,0" />
-
+            <Button Text="Get started"
+                    Clicked="OnGetStartedClicked"
+                    BackgroundColor="White" TextColor="#8B5E3C"
+                    HeightRequest="50" CornerRadius="25" FontAttributes="Bold" />
         </VerticalStackLayout>
-
-        <Button Text="Get started"
-                Clicked="OnGetStartedClicked"
-                BackgroundColor="White"
-                TextColor="#80471C"
-                FontAttributes="Bold"
-                HeightRequest="48"
-                CornerRadius="24"
-                Margin="32,0,32,35"
-                VerticalOptions="End" />
-
     </Grid>
 </ContentPage>

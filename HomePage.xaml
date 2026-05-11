@@ -1,90 +1,64 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage  x:Class="DAMN.HomePage"
-        xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-        Shell.NavBarIsVisible="False"
-        BackgroundColor="White">    
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DAMN.HomePage" 
+             Shell.NavBarIsVisible="False">
 
-    <Grid RowDefinitions="*,Auto">
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+            <!-- Header with Background Image -->
+            <Grid HeightRequest="300">
+                <Image Source="cat_main.jpg" Aspect="AspectFill" />
+                <BoxView Color="#80000000" />
 
-        <!-- Main Scrollable Content -->
-        <ScrollView Grid.Row="0">
-            <VerticalStackLayout Spacing="0">
-
-                <!-- Header -->
-                <Grid HeightRequest="300">
-                    <Image Source="cat_main.jpg" Aspect="AspectFill" />
-                    <BoxView Color="#80000000" />
-
-                    <VerticalStackLayout VerticalOptions="End" Padding="20">
-                        <Label Text="Take care of your pet"
-                               TextColor="White"
-                               FontSize="28"
-                               FontAttributes="Bold"/>
-                        <Label TextColor="White" FontSize="18">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="Hello, " />
-                                    <Span Text="{Binding CurrentUser.FirstName}" FontAttributes="Bold" />
-                                    <Span Text="!" />
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                    </VerticalStackLayout>
-                </Grid>
-
-                <!-- Content -->
-                <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="White">
-
-                    <SearchBar x:Name="SearchBarPets" Placeholder="Search pets, reminders..." BackgroundColor="#F5F5F5"/>
-
-                    <Label Text="Appointments Reminder" FontAttributes="Bold" FontSize="18" />
-
-                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                        <HorizontalStackLayout Spacing="10">
-                            <Border BackgroundColor="#D2B48C" Padding="10" WidthRequest="120" StrokeThickness="0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="15" />
-                                </Border.StrokeShape>
-                                <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
-                                    <Image Source="dog_avatar.png" HeightRequest="50" WidthRequest="50" />
-                                    <Label Text="Isla" HorizontalOptions="Center" FontAttributes="Bold"/>
-                                    <Label Text="Medication" FontSize="10" HorizontalOptions="Center"/>
-                                </VerticalStackLayout>
-                            </Border>
-                        </HorizontalStackLayout>
-                    </ScrollView>
-
-                    <Label Text="Today's Schedule" FontAttributes="Bold" FontSize="18" />
-
-                    <Border BackgroundColor="#FDF5E6" StrokeThickness="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <HorizontalStackLayout Spacing="15" Padding="15">
-                            <Image Source="food_icon.png" HeightRequest="40" />
-                            <VerticalStackLayout>
-                                <Label Text="Next Feeding" FontAttributes="Bold" />
-                                <Label Text="7:00 AM Today" FontSize="12" />
-                            </VerticalStackLayout>
-                        </HorizontalStackLayout>
-                    </Border>
-
-                    <Button Text="View full schedule" 
-                            BackgroundColor="#8B7355" 
-                            TextColor="White"
-                            CornerRadius="20" 
-                            Clicked="OnViewScheduleClicked"/>
+                <VerticalStackLayout VerticalOptions="End" Padding="20">
+                    <Label Text="Take care of your pet" TextColor="White" FontSize="28" FontAttributes="Bold"/>
+                    <Label Text="Hello, Niña!" TextColor="White" FontSize="18"/>
                 </VerticalStackLayout>
-            </VerticalStackLayout>
-        </ScrollView>
+            </Grid>
 
-        <!-- Bottom Navigation -->
-        <Grid Grid.Row="1" BackgroundColor="White" HeightRequest="70" Padding="10" ColumnDefinitions="*,*,*,*">
-            <ImageButton Source="{Binding HomeIcon}" Clicked="OnHomeClicked" Grid.Column="0" BackgroundColor="Transparent"/>
-            <ImageButton Source="{Binding PetsIcon}" Clicked="OnPetsClicked" Grid.Column="1" BackgroundColor="Transparent"/>
-            <ImageButton Source="{Binding AppointmentsIcon}" Clicked="OnAppointmentsClicked" Grid.Column="2" BackgroundColor="Transparent"/>
-            <ImageButton Source="{Binding ProfileIcon}" Clicked="OnProfileClicked" Grid.Column="3" BackgroundColor="Transparent"/>
-        </Grid>
-    </Grid>
+            <VerticalStackLayout Padding="20" Spacing="20" BackgroundColor="White">
+                <SearchBar Placeholder="Search pets, reminders..." BackgroundColor="#F5F5F5" />
+
+                <Label Text="Appointments Reminder" FontAttributes="Bold" FontSize="18" />
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="10">
+                        <!-- XLS1111 FIX: Gialisan ang Frame og Border -->
+                        <Border BackgroundColor="#D2B48C" Padding="10" WidthRequest="120" StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                                <Image Source="dog_avatar.png" HeightRequest="50" WidthRequest="50" />
+                                <Label Text="Isla" HorizontalOptions="Center" FontAttributes="Bold"/>
+                                <Label Text="Medication" FontSize="10" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <Label Text="Today's Schedule" FontAttributes="Bold" FontSize="18" />
+
+                <!-- XLS1111 FIX: Gialisan ang Frame og Border -->
+                <Border BackgroundColor="#FDF5E6" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <HorizontalStackLayout Spacing="15" Padding="15">
+                        <Image Source="food_icon.png" HeightRequest="40" />
+                        <VerticalStackLayout>
+                            <Label Text="Next Feeding" FontAttributes="Bold" />
+                            <Label Text="7:00 AM Today" FontSize="12" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Button Text="View full schedule" 
+                        BackgroundColor="#8B7355" 
+                        CornerRadius="20" 
+                        Clicked="OnViewScheduleClicked"/>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

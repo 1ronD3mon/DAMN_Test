@@ -1,46 +1,66 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    x:Class="DAMN.AddNewPetPage"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="#FFFDF8"
-    Title="Add New Pet">
-
-    <VerticalStackLayout Padding="20" Spacing="15">
-
-        <!-- Carousel for steps -->
-        <CarouselView x:Name="StepCarousel" HeightRequest="300">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DAMN.AddNewPetPage" 
+             Title="Add New Pet">
+    <Grid>
+        <CarouselView x:Name="StepCarousel" IsSwipeEnabled="False">
             <CarouselView.ItemsSource>
-                <x:Array Type="{x:Type ContentView}">
-                    <!-- Step 1: Select pet type -->
-                    <ContentView>
-                        <VerticalStackLayout Spacing="15">
-                            <Label Text="Select Pet Type" FontAttributes="Bold" FontSize="24"/>
-                            <Picker x:Name="PickerPetType" Title="Pet Type">
-                                <Picker.Items>
-                                    <x:String>Dog</x:String>
-                                    <x:String>Cat</x:String>
-                                    <x:String>Bird</x:String>
-                                </Picker.Items>
-                            </Picker>
-                        </VerticalStackLayout>
-                    </ContentView>
-
-                    <!-- Step 2: Pet details -->
-                    <ContentView>
-                        <VerticalStackLayout Spacing="10">
-                            <Label Text="Enter Pet Details" FontAttributes="Bold" FontSize="24"/>
-                            <Entry x:Name="EntryPetName" Placeholder="Pet Name"/>
-                            <Entry x:Name="EntryPetBreed" Placeholder="Breed"/>
-                            <Entry x:Name="EntryPetAge" Placeholder="Age" Keyboard="Numeric"/>
-                        </VerticalStackLayout>
-                    </ContentView>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Step1</x:String>
+                    <x:String>Step2</x:String>
                 </x:Array>
             </CarouselView.ItemsSource>
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <!-- Gigamit ang Grid imbes StackLayout para sa 'Expand' behavior -->
+                    <Grid Padding="30" RowDefinitions="Auto, Auto, Auto, *">
+
+                        <!-- Step Heading -->
+                        <Label Grid.Row="0" Text="What kind of pet do you have?" FontSize="22" FontAttributes="Bold" Margin="0,0,0,30" />
+
+                        <FlexLayout Grid.Row="1" Wrap="Wrap" JustifyContent="SpaceEvenly">
+                            <VerticalStackLayout>
+                                <!-- Gialisan ang Frame og Border (XLS1111 fix) -->
+                                <Border HeightRequest="100" WidthRequest="100" StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="50" />
+                                    </Border.StrokeShape>
+                                    <Image Source="dog_select.png" Aspect="AspectFill"/>
+                                </Border>
+                                <Label Text="Dog" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout>
+                                <!-- Gialisan ang Frame og Border (XLS1111 fix) -->
+                                <Border HeightRequest="100" WidthRequest="100" StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="50" />
+                                    </Border.StrokeShape>
+                                    <Image Source="cat_select.png" Aspect="AspectFill"/>
+                                </Border>
+                                <Label Text="Cat" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </FlexLayout>
+
+                        <!-- Input Section -->
+                        <VerticalStackLayout Grid.Row="2" Spacing="10" Margin="0,30,0,0">
+                            <Label Text="What's your pet's name?" FontAttributes="Bold"/>
+                            <Entry Placeholder="Name" BackgroundColor="Transparent" />
+                        </VerticalStackLayout>
+
+                        <!-- Gialisan ang EndAndExpand og VerticalOptions="End" sa Grid Row (XLS1111 fix) -->
+                        <Button Grid.Row="3" 
+                                Text="That's my buddy!" 
+                                Clicked="OnNextClicked"
+                                BackgroundColor="#BC8F8F" 
+                                CornerRadius="25" 
+                                VerticalOptions="End" 
+                                HeightRequest="50"
+                                Margin="0,0,0,20"/>
+                    </Grid>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
         </CarouselView>
-
-        <Button Text="Next" Clicked="OnClicked"
-                BackgroundColor="#3C280D" TextColor="White"/>
-
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>

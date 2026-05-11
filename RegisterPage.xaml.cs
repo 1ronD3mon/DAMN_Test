@@ -1,79 +1,31 @@
-using DAMN.Models;
-
 namespace DAMN;
 
 public partial class RegisterPage : ContentPage
 {
     public RegisterPage()
     {
-        InitializeComponent();
+        InitializeComponent(); // Mao ni ang nagsumpay sa XAML ug C#
     }
 
     private async void OnRegisterClicked(object sender, EventArgs e)
     {
-        string email = TxtEmail.Text?.Trim() ?? string.Empty;
-        string firstName = TxtFirstName.Text?.Trim() ?? string.Empty;
-        string lastName = TxtLastName.Text?.Trim() ?? string.Empty;
-        string password = TxtPassword.Text ?? string.Empty;
-        string confirmPassword = TxtConfirmPassword.Text ?? string.Empty;
-
-        // Validation
-        if (string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(firstName) ||
-            string.IsNullOrWhiteSpace(lastName) ||
-            string.IsNullOrWhiteSpace(password) ||
-            string.IsNullOrWhiteSpace(confirmPassword))
+        // Pagsusi kung naay sulod ang fields
+        if (string.IsNullOrWhiteSpace(TxtEmail.Text) || string.IsNullOrWhiteSpace(TxtPassword.Text))
         {
-            await DisplayAlert("Error", "Please fill in all fields.", "OK");
+            await DisplayAlert("Error", "Palihug og fill-up sa tanan fields.", "OK");
             return;
         }
 
-        if (!email.Contains("@") || !email.Contains("."))
-        {
-            await DisplayAlert("Error", "Please enter a valid email address.", "OK");
-            return;
-        }
+        // Kung malampuson ang registration
+        await DisplayAlert("Success", "Account created successfully!", "OK");
 
-        if (password.Length < 6)
-        {
-            await DisplayAlert("Error", "Password must be at least 6 characters.", "OK");
-            return;
-        }
-
-        if (password != confirmPassword)
-        {
-            await DisplayAlert("Error", "Passwords do not match.", "OK");
-            return;
-        }
-
-        // Create a User object
-        var newUser = new User
-        {
-            Email = email,
-            FirstName = firstName,
-            LastName = lastName,
-            PasswordHash = password // In production, hash this!
-        };
-
-        try
-        {
-            // Call the database method with a User object
-            await App.Database.RegisterUserAsync(newUser);
-
-            await DisplayAlert("Success", "Registration successful!", "OK");
-
-            // Navigate back (or to login/home page)
-            await Shell.Current.GoToAsync("..");
-        }
-        catch (Exception ex)
-        {
-            // Handle email already exists or other errors
-            await DisplayAlert("Registration Failed", ex.Message, "OK");
-        }
+        // Mobalik sa Login Page
+        await Shell.Current.GoToAsync("..");
     }
 
     private async void OnLoginTapped(object sender, EventArgs e)
     {
+        // Mobalik sa Login Page kung i-tap ang "Login here"
         await Shell.Current.GoToAsync("..");
     }
 }

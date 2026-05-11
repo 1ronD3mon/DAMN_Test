@@ -9,6 +9,7 @@ public partial class LandingPage : ContentPage
 
     private async void OnGetStartedClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("LoginPage");
+        // I-navigate sa LoginPage (siguroha nga naka-register kini sa AppShell)
+        await Shell.Current.GoToAsync("//LoginPage");
     }
 }
